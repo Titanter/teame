@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Snake
+{
+    class ScoreAndLives
+    {
+        public event OutOfLives OutOfLives;
+        public int Score { get; set; }
+        public int Lives { get; set; }
+
+        public void AddPointsAndLives(ICollidable c)
+        {
+
+        }
+
+        public void CaterpillarDies()
+        {
+
+        }
+    }
+}
