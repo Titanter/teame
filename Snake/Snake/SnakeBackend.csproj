@@ -52,7 +52,9 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ScoreAndLives.cs" />
-    <Compile Include="Wall.cs" />
+    <Compile Include="ICollideables\CaterpillarShrinker.cs" />
+    <Compile Include="ICollideables\CaterpillarGrower.cs" />
+    <Compile Include="ICollideables\Wall.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

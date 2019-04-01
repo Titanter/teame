@@ -82,6 +82,7 @@ namespace Snake
                 Caterpillar c = new Caterpillar();
                 ScoreAndLives sl = new ScoreAndLives();
                 GameState gs = new GameState(g, c, sl);
+                g.AddEventListeners(sl);
                 //Add event handlers for collision
 
                 c.SelfCollision += sl.CaterpillarDies;

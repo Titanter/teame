@@ -21,14 +21,24 @@ namespace Snake
             this.grid = grid;
         }
 
-        public void AddNewTokens(int n)
+        public void AddNewTokens(ICollidable c)
         {
-
+            if(c is CaterpillarGrower)
+            {
+                c.Grow(c.NumNewTokens);
+            } else if (c is CaterpillarShrinker)
+            {
+                c.Shrink(c.NumNewTokens);
+            }
         }
 
-        public void Collide(Caterpillar c)
+        public void AddEventListeners(ScoreAndLives sl)
         {
-
+            foreach(ICollidable c in grid)
+            {
+                    c.collision += this.AddNewTokens;
+                    c.collision += sl.AddPointsAndLives;
+            }
         }
     }
 }
