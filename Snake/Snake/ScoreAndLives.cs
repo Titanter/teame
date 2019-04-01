@@ -14,13 +14,12 @@ namespace Snake
 
         public void AddPointsAndLives(ICollidable c)
         {
-
+            this.Score += c.Points;
+            this.Lives += c.NumLivesGained;
         }
 
         public void CaterpillarDies()
         {
-            Lives--;
-            OutOfLives();
         }
     }
 }

@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace Snake
 {
-    class Wall : ICollidable
+    class CaterpillarGrower : ICollidable
     {
-        public int Points { get; set; }
-        public int NumLivesGained { get; set; }
-        public int NumNewTokens { get; set; }
+        public int Points { get; set; } = 100;
+        public int NumLivesGained { get; set; } = 0;
+        public int NumNewTokens { get; set; } = 1;
 
         public event ExternalCollision collision;
 

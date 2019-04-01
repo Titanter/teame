@@ -11,5 +11,14 @@ namespace Snake
         public Direction Direction { get; set; }
         public event SelfCollision SelfCollision;
 
+        public void Die()
+        {
+
+        }
+
+        public void Reset()
+        {
+
+        }
     }
 }
