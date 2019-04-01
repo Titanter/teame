@@ -19,7 +19,8 @@ namespace Snake
 
         public void CaterpillarDies()
         {
-
+            Lives--;
+            OutOfLives();
         }
     }
 }
