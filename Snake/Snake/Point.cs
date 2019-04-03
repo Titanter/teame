@@ -31,5 +31,9 @@ namespace Snake
             return base.GetHashCode();
         }
 
+        public override string ToString()
+        {
+            return "(" +this.x + "," + this.y +")";
+        }
     }
 }

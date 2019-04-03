@@ -16,7 +16,7 @@ namespace Snake
 
         public void Collide(Caterpillar c)
         {
-            
+            c.Grow(1);
         }
     }
 }

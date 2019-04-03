@@ -21,10 +21,13 @@ namespace Snake
         {
             this.Score += c.Points;
             this.Lives += c.NumLivesGained;
+            if (this.Lives == 0) OutOfLives();
         }
 
         public void CaterpillarDies()
         {
+            this.Lives --;
+            if (this.Lives == 0) OutOfLives();
         }
     }
 }
