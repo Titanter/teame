@@ -16,43 +16,79 @@ namespace Snake
         public static void Main(String[] args)
         {
             GameState g = GameState.Load("sampleGrid.txt");
+
+            //g.addOneToken();
+            Caterpillar c = g.Caterpillar;
+
+            //Test movement and collision
             Console.WriteLine(g);
-            g.Caterpillar.Update();
+            c.Update();
             Console.WriteLine(g);
-            g.Caterpillar.Grow(1);
+            c.Grow(1);
             Console.WriteLine(g);
-            g.Caterpillar.ChangeDirection(Direction.LEFT);
+            c.ChangeDirection(Direction.LEFT);
             Console.WriteLine(g);
-            g.Caterpillar.Update();
+            c.Update();
             Console.WriteLine(g);
-            g.Caterpillar.Update();
+            c.Update();
             Console.WriteLine(g);
-            g.Caterpillar.Shrink(1);
+            
+            //Test  shrinking
+            c.Shrink(1);
             Console.WriteLine(g);
-            g.Caterpillar.Update();
+
+            c.Update();
             Console.WriteLine(g);
-            g.Caterpillar.Update();
+            c.Update();
             Console.WriteLine(g);
-            g.Caterpillar.Update();
+            c.Update();
             Console.WriteLine(g);
-            g.Caterpillar.Grow(1);
+
+            //Test growing
+            c.Grow(1);
             Console.WriteLine(g);
-            g.Caterpillar.Grow(1);
+            c.Grow(1);
             Console.WriteLine(g);
-            g.Caterpillar.Grow(1);
+            c.Grow(1);
             Console.WriteLine(g);
-            g.Caterpillar.Grow(1);
+            c.Grow(1);
             Console.WriteLine(g);
-            g.Caterpillar.Grow(1);
+            c.Grow(1);
             Console.WriteLine(g);
-            g.Caterpillar.Grow(1);
+            c.Grow(1);
+            Console.WriteLine(g);
+            c.Grow(1);
+            Console.WriteLine(g);
+
+            //Test self collision
+            c.ChangeDirection(Direction.RIGHT);
+            c.Update();
+            Console.WriteLine(g);
+            c.Grow(1);
+            Console.WriteLine(g);
+            c.ChangeDirection(Direction.DOWN);
+            c.Update();
+            Console.WriteLine(g);
+            c.ChangeDirection(Direction.LEFT);
+            c.Update();
+            Console.WriteLine(g);
+            c.ChangeDirection(Direction.UP);
+            c.Update();
+            Console.WriteLine(g);
+
+            Console.WriteLine(c);
+            //Test grower
+            g.Grid.insertTokenAtPoint(5, 7, 0);
+            c.Update();
+            Console.WriteLine(g);
+            c.Update();
             Console.WriteLine(g);
         }
 
         public Caterpillar Caterpillar { get; private set; }
         public Grid Grid { get; private set; }
         public ScoreAndLives ScoreAndLives { get; private set; }
-        private bool shouldContinue;
+        private bool shouldContinue = true;
 
         public GameState(Grid g, Caterpillar c, ScoreAndLives sl)
         {
@@ -155,7 +191,7 @@ namespace Snake
         {
             if(shouldContinue)
             {
-
+                Caterpillar.Update();
             }
         }
 
@@ -175,7 +211,8 @@ namespace Snake
                 {
                     if (Caterpillar.Contains(new Point(j, i)))
                     {
-                        s += "C";
+                        if (Caterpillar.points.Last().Equals(new Point(j, i))) s += "H";
+                        else s += "C";
                     }
                     else if (Grid[j, i] is Wall)
                     {

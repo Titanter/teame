@@ -8,12 +8,12 @@ namespace Snake
 {
     class Caterpillar
     {
-        Queue<Point> points;
+        public Queue<Point> points;
         public Direction Direction { get; set; }
-        Grid grid;
-        IEnumerable<Point> Points;
-        public event SelfCollision SelfCollision; //?
-        Point frontElement;
+        public Grid grid;
+        public IEnumerable<Point> Points;
+        public event SelfCollision SelfCollision; 
+        private Point frontElement;
 
         public Caterpillar(IEnumerable<Point> Points, Grid grid)
         {
@@ -82,19 +82,35 @@ namespace Snake
 
             
             points.Dequeue();
-            if (this.Contains(newFront)) {
-                SelfCollision();
-                return;
+            
+            if(this.checkSelfCollision(newFront)) return;
 
-            }
             points.Enqueue(newFront);
             this.frontElement = newFront;
-            
-            if (grid.grid[newFront.x, newFront.y] is ICollidable) grid.grid[newFront.x, newFront.y].Collide(this);
-            
+
+            this.checkExtCollision();
 
         }
 
+        private bool checkExtCollision()
+        {
+            if (grid.grid[this.frontElement.x, this.frontElement.y] is ICollidable)
+            {
+                grid.grid[this.frontElement.x, this.frontElement.y].Collide(this);
+                return true;
+            }
+            return false;
+        }
+
+        private bool checkSelfCollision(Point newFront)
+        {
+            if (this.Contains(newFront))
+            {
+                SelfCollision();
+                return true;
+            }
+            return false;
+        }
         public bool Contains(Point p)
         {
             if (points.Contains(p))
@@ -110,6 +126,7 @@ namespace Snake
         public void Die()
         {
             //stop Update(), reduce life, etc
+            Console.WriteLine("ded");
             Reset();
         }
 
@@ -161,7 +178,18 @@ namespace Snake
                 this.frontElement = newFront;
                 count++;
             }
+            this.checkExtCollision();
             //add collision check?
+        }
+
+        public override string ToString()
+        {
+            String s = "";
+            foreach (Point p in points)
+            {
+                s += p + "\n";
+            }
+            return s;
         }
 
     }
