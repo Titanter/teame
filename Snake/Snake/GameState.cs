@@ -16,7 +16,37 @@ namespace Snake
         public static void Main(String[] args)
         {
             GameState g = GameState.Load("sampleGrid.txt");
-
+            Console.WriteLine(g);
+            g.Caterpillar.Update();
+            Console.WriteLine(g);
+            g.Caterpillar.Grow(1);
+            Console.WriteLine(g);
+            g.Caterpillar.ChangeDirection(Direction.LEFT);
+            Console.WriteLine(g);
+            g.Caterpillar.Update();
+            Console.WriteLine(g);
+            g.Caterpillar.Update();
+            Console.WriteLine(g);
+            g.Caterpillar.Shrink(1);
+            Console.WriteLine(g);
+            g.Caterpillar.Update();
+            Console.WriteLine(g);
+            g.Caterpillar.Update();
+            Console.WriteLine(g);
+            g.Caterpillar.Update();
+            Console.WriteLine(g);
+            g.Caterpillar.Grow(1);
+            Console.WriteLine(g);
+            g.Caterpillar.Grow(1);
+            Console.WriteLine(g);
+            g.Caterpillar.Grow(1);
+            Console.WriteLine(g);
+            g.Caterpillar.Grow(1);
+            Console.WriteLine(g);
+            g.Caterpillar.Grow(1);
+            Console.WriteLine(g);
+            g.Caterpillar.Grow(1);
+            Console.WriteLine(g);
         }
 
         public Caterpillar Caterpillar { get; private set; }
@@ -79,16 +109,20 @@ namespace Snake
                 
                 
                 Grid g = new Grid(grid);
-                Caterpillar c = new Caterpillar();
-                ScoreAndLives sl = new ScoreAndLives();
+                Queue<Point> q = new Queue<Point>();
+                q.Enqueue(new Point(g.grid.GetLength(0)/2, g.grid.GetLength(1)/2));
+                Caterpillar c = new Caterpillar(q, g);
+                ScoreAndLives sl = new ScoreAndLives(5);
                 GameState gs = new GameState(g, c, sl);
+
                 g.AddEventListeners(sl);
-                //Add event handlers for collision
 
                 c.SelfCollision += sl.CaterpillarDies;
-                //Add event handler for GameState
+                c.SelfCollision += gs.Reset;
+                c.SelfCollision += c.Die;
 
                 sl.OutOfLives += gs.SetPause;
+
                 return gs;
             }
             catch (ArgumentOutOfRangeException e)
@@ -113,6 +147,10 @@ namespace Snake
             }
         }
 
+        public void Reset()
+        {
+
+        }
         public void Update()
         {
             if(shouldContinue)
@@ -124,6 +162,40 @@ namespace Snake
         public void SetPause()
         {
             this.shouldContinue = false;
+        }
+
+        public override String ToString()
+        {
+            String s = "";
+            s += "Lives: " + ScoreAndLives.Lives + "\n";
+            s += "Score: " + ScoreAndLives.Score + "\n";
+            for (int i = Grid.grid.GetLength(1) -1; i >= 0 ; i--)
+            {
+                for (int j = 0; j < Grid.grid.GetLength(0); j++)
+                {
+                    if (Caterpillar.Contains(new Point(j, i)))
+                    {
+                        s += "C";
+                    }
+                    else if (Grid[j, i] is Wall)
+                    {
+                        s += "W";
+                    }
+                    else if (Grid[j, i] is CaterpillarGrower)
+                    {
+                        s += "+";
+                    }
+                    else if (Grid[j, i] is CaterpillarShrinker)
+                    {
+                        s += "-";
+                    } else
+                    {
+                        s += " ";
+                    }
+                }
+                s += "\n";
+            }
+            return s;
         }
     }
 }

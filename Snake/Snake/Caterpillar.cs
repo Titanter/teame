@@ -17,6 +17,7 @@ namespace Snake
 
         public Caterpillar(IEnumerable<Point> Points, Grid grid)
         {
+            this.points = new Queue<Point>();
             foreach (Point point in Points)
             {
                 this.points.Enqueue(point);
@@ -60,7 +61,7 @@ namespace Snake
 
         public void Update()
         {
-            Point newFront = new Point(0, 0);
+            Point newFront;
             Point front = points.Last();
 
             if (Direction.Equals(Direction.UP))
@@ -74,14 +75,23 @@ namespace Snake
             {
                 newFront = new Point(front.x - 1, front.y);
             }
-            else if (Direction.Equals(Direction.RIGHT))
+            else
             {
                 newFront = new Point(front.x + 1, front.y);
             }
 
+            
             points.Dequeue();
+            if (this.Contains(newFront)) {
+                SelfCollision();
+                return;
+
+            }
             points.Enqueue(newFront);
-            frontElement = newFront;
+            this.frontElement = newFront;
+            
+            if (grid.grid[newFront.x, newFront.y] is ICollidable) grid.grid[newFront.x, newFront.y].Collide(this);
+            
 
         }
 
@@ -119,6 +129,8 @@ namespace Snake
             while (count < change)
             {
                 points.Dequeue();
+                count++;
+                this.frontElement = points.Last();
             }
         }
 
@@ -146,6 +158,8 @@ namespace Snake
                 }
 
                 points.Enqueue(newFront);
+                this.frontElement = newFront;
+                count++;
             }
             //add collision check?
         }

@@ -12,6 +12,11 @@ namespace Snake
         public int Score { get; set; }
         public int Lives { get; set; }
 
+        public ScoreAndLives(int lives)
+        {
+            this.Score = 0;
+            this.Lives = lives;
+        }
         public void AddPointsAndLives(ICollidable c)
         {
             this.Score += c.Points;

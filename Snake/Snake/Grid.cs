@@ -8,7 +8,7 @@ namespace Snake
 {
     class Grid
     {
-        private ICollidable[,] grid;
+        public ICollidable[,] grid;
 
         public ICollidable this[int x,int y]
         {
@@ -23,21 +23,17 @@ namespace Snake
 
         public void AddNewTokens(ICollidable c)
         {
-            if(c is CaterpillarGrower)
-            {
-                c.Grow(c.NumNewTokens);
-            } else if (c is CaterpillarShrinker)
-            {
-                c.Shrink(c.NumNewTokens);
-            }
+           
         }
 
         public void AddEventListeners(ScoreAndLives sl)
         {
             foreach(ICollidable c in grid)
-            {
+            {       if(c != null)
+                {
                     c.collision += this.AddNewTokens;
                     c.collision += sl.AddPointsAndLives;
+                }
             }
         }
     }
