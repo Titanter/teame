@@ -30,5 +30,6 @@ namespace Snake
         {
             return base.GetHashCode();
         }
+
     }
 }
