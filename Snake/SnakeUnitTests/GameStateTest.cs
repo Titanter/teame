@@ -1,6 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using SnakeBackend;
+using Snake;
 
 namespace SnakeUnitTests
 {
@@ -8,12 +8,17 @@ namespace SnakeUnitTests
     public class GameStateTest
     {
         [TestMethod]
-        public void testConstructor()
-        {
-        }
 
         public void testLoad()
         {
+            //Arrange/act
+
+            GameState gs = GameState.Load("sampleGrid.txt");
+
+            //Assert
+
+            Assert.IsNotNull(gs);
+
         }
     }
 }
