@@ -9,6 +9,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Media;
+using Snake;
 
 /* To-do:
  * - Find and add sprites(content) to ALL sprite classes.
@@ -22,7 +23,7 @@ namespace FrontEnd
 {
     public class CaterpillarSprite : DrawableGameComponent
     {
-        private Caterpillar caterpillar = new Caterpillar();
+        private Caterpillar caterpillar;
 
         private SpriteBatch spriteBatch;
         private Texture2D imageCaterpillar;
@@ -49,7 +50,6 @@ namespace FrontEnd
             spriteBatch = new SpriteBatch(GraphicsDevice);
             imageCaterpillar = game.Content.Load<Texture2D>(""/*<--Image name*/);
             base.LoadContent();
-            caterpillar = new Caterpillar(imageCaterpillar.Width, imageCaterpillar.Height, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height, 5);
         }
 
         public override void Update(GameTime gameTime)
@@ -61,7 +61,7 @@ namespace FrontEnd
         public override void Draw(GameTime gameTime)
         {
             spriteBatch.Begin();
-            spriteBatch.Draw(imageCaterpillar, new Vector2(caterpillar.BoundingBox.X, caterpillar.BoundingBox.Y), Color.White);
+            //spriteBatch.Draw(imageCaterpillar, new Vector2(caterpillar.BoundingBox.X, caterpillar.BoundingBox.Y), Color.White);
             spriteBatch.End();
             base.Draw(gameTime);
         }

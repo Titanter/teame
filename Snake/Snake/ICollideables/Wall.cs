@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Snake
 {
-    class Wall : ICollidable
+    public class Wall : ICollidable
     {
         public int Points { get; set; } = 0;
         public int NumLivesGained { get; set; } = -1;
