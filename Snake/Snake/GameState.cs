@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 
 namespace Snake
 {
-    delegate void ExternalCollision(ICollidable c);
-    delegate void SelfCollision();
-    delegate void OutOfLives();
+    public delegate void ExternalCollision(ICollidable c);
+    public delegate void SelfCollision();
+    public delegate void OutOfLives();
 
-    class GameState
+    public class GameState
     {
         public static void Main(String[] args)
         {

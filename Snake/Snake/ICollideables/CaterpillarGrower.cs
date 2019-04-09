@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Snake
 {
-    class CaterpillarGrower : ICollidable
+    public class CaterpillarGrower : ICollidable
     {
         public int Points { get; set; } = 100;
         public int NumLivesGained { get; set; } = 0;

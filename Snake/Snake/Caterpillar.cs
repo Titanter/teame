@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Snake
 {
-    class Caterpillar
+    public class Caterpillar
     {
         public Queue<Point> points;
         public Direction Direction { get; set; }
