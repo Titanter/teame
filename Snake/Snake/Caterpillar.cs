@@ -13,7 +13,7 @@ namespace Snake
         public Grid grid;
         public IEnumerable<Point> Points;
         public event SelfCollision SelfCollision; 
-        private Point frontElement;
+        public Point frontElement;
 
         public Caterpillar(IEnumerable<Point> Points, Grid grid)
         {
@@ -111,6 +111,7 @@ namespace Snake
             }
             return false;
         }
+
         public bool Contains(Point p)
         {
             if (points.Contains(p))
@@ -125,7 +126,6 @@ namespace Snake
 
         public void Die()
         {
-            //stop Update(), reduce life, etc
             Console.WriteLine("ded");
             Reset();
         }
@@ -179,7 +179,6 @@ namespace Snake
                 count++;
             }
             this.checkExtCollision();
-            //add collision check?
         }
 
         public override string ToString()
