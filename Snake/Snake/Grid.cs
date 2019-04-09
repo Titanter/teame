@@ -9,16 +9,17 @@ namespace Snake
     public class Grid
     {
         public ICollidable[,] grid;
-
+        private ScoreAndLives sl;
         public ICollidable this[int x, int y]
         {
             get { return grid[x, y]; }
             set { grid[x, y] = value; }
         }
 
-        public Grid(ICollidable[,] grid)
+        public Grid(ICollidable[,] grid, ScoreAndLives sl)
         {
             this.grid = grid;
+            this.sl = sl;
         }
 
         public void AddNewTokens(ICollidable c)
@@ -40,6 +41,7 @@ namespace Snake
                 y = rn.Next(1, grid.GetLength(1) - 1); ;
             }
             double chance = rn.Next(2);
+            chance = 0;
             ICollidable newC;
             if (chance == 0)
             {
@@ -50,7 +52,10 @@ namespace Snake
                 newC = new CaterpillarShrinker();
             }
 
-            grid[x, y] = newC;
+            newC.collision += this.AddNewTokens;
+            newC.collision += sl.AddPointsAndLives;
+            newC.collision += (c) => grid[x, y] = null;
+        grid[x, y] = newC;
         }
 
         public void insertTokenAtPoint(int x, int y, int type)

@@ -20,10 +20,6 @@ namespace FrontEnd
         private Texture2D imageScoreboard;
         private Game1 game;
 
-        private KeyboardState oldState;
-        private int counter;
-        private int threshold;
-
         public ScoreAndLivesSprite(Game1 game) : base(game)
         {
             this.game = game;
@@ -31,15 +27,13 @@ namespace FrontEnd
 
         public override void Initialize()
         {
-            oldState = Keyboard.GetState();
-            threshold = 6;
             base.Initialize();
         }
 
         protected override void LoadContent()
         {
             spriteBatch = new SpriteBatch(GraphicsDevice);
-            imageScoreboard = game.Content.Load<Texture2D>(""/*<--Image name*/);
+            //imageScoreboard = game.Content.Load<Texture2D>(""/*<--Image name*/);
             base.LoadContent();
         }
 

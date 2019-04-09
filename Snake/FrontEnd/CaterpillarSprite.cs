@@ -28,40 +28,71 @@ namespace FrontEnd
         private SpriteBatch spriteBatch;
         private Texture2D imageCaterpillar;
         private Game1 game;
-
-        private KeyboardState oldState;
-        private int counter;
-        private int threshold;
-
+               
+        private Direction directionToTurn;
         public CaterpillarSprite(Game1 game) : base(game)
         {
             this.game = game;
+            this.caterpillar = game.gs.Caterpillar;
         }
 
         public override void Initialize()
         {
-            oldState = Keyboard.GetState();
-            threshold = 6;
             base.Initialize();
         }
 
         protected override void LoadContent()
         {
             spriteBatch = new SpriteBatch(GraphicsDevice);
-            imageCaterpillar = game.Content.Load<Texture2D>(""/*<--Image name*/);
+            imageCaterpillar = game.Content.Load<Texture2D>("snake");
             base.LoadContent();
         }
 
         public override void Update(GameTime gameTime)
         {
-            //check keyboard input
+            KeyboardState state = Keyboard.GetState();
+            if (state.IsKeyDown(Keys.Right) || state.IsKeyDown(Keys.Left) || state.IsKeyDown(Keys.Down) || state.IsKeyDown(Keys.Up))
+            { }
+                if (state.IsKeyDown(Keys.Right))
+                {
+                    directionToTurn=(Direction.RIGHT);
+                }
+                else if (state.IsKeyDown(Keys.Up))
+                {
+                    directionToTurn = (Direction.UP);
+                }
+                else if (state.IsKeyDown(Keys.Left))
+                {
+                    directionToTurn = (Direction.LEFT);
+                }
+                else if (state.IsKeyDown(Keys.Down))
+                {
+                    directionToTurn = (Direction.DOWN);
+                } else if(this.caterpillar.UpdateDirection)
+            {
+                directionToTurn = this.caterpillar.Direction;
+            }
+            
+            if (game.updateCounter % Game1.updateSpeed == 0)
+            {
+                this.handleKeyboard();
+            }
+                        
             base.Update(gameTime);
+        }
+
+        private void handleKeyboard() {            
+             this.caterpillar.ChangeDirection(this.directionToTurn);            
         }
 
         public override void Draw(GameTime gameTime)
         {
             spriteBatch.Begin();
-            //spriteBatch.Draw(imageCaterpillar, new Vector2(caterpillar.BoundingBox.X, caterpillar.BoundingBox.Y), Color.White);
+            foreach(Snake.Point p in this.caterpillar.points)
+            {
+                spriteBatch.Draw(imageCaterpillar, new Vector2(p.x*32, this.caterpillar.grid.grid.GetLength(1) * 32 - p.y*32), Color.White);
+
+            }
             spriteBatch.End();
             base.Draw(gameTime);
         }

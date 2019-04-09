@@ -2,6 +2,8 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Snake;
+using System;
+
 namespace FrontEnd
 {
     /// <summary>
@@ -18,6 +20,9 @@ namespace FrontEnd
 
         public GameState gs;
 
+        public const int updateSpeed = 20;
+        public int updateCounter = 0;
+
         public Game1()
         {
             graphics = new GraphicsDeviceManager(this);
@@ -33,12 +38,13 @@ namespace FrontEnd
         protected override void Initialize()
         {
             this.gs = GameState.Load("sampleGrid.txt");
-
-            caterpillar = new CaterpillarSprite(this);
-            Components.Add(caterpillar);
+            gs.Grid.addOneToken(); ;
 
             grid = new GridSprite(this);
             Components.Add(grid);
+
+            caterpillar = new CaterpillarSprite(this);
+            Components.Add(caterpillar);
 
             scoreboard = new ScoreAndLivesSprite(this);
             Components.Add(scoreboard);
@@ -82,7 +88,12 @@ namespace FrontEnd
                 Exit();
 
             // TODO: Add your update logic here
-
+            if(updateCounter % updateSpeed == 0)
+            {
+                gs.Update();
+                updateCounter = 0;
+            }
+            updateCounter++;
             base.Update(gameTime);
         }
 
