@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Snake
 {
-    class Grid
+    public class Grid
     {
         public ICollidable[,] grid;
 

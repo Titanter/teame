@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-
+using Snake;
 namespace FrontEnd
 {
     /// <summary>
@@ -15,6 +15,8 @@ namespace FrontEnd
         private CaterpillarSprite caterpillar;
         private GridSprite grid;
         private ScoreAndLivesSprite scoreboard;
+
+        public GameState gs;
 
         public Game1()
         {
@@ -30,6 +32,8 @@ namespace FrontEnd
         /// </summary>
         protected override void Initialize()
         {
+            this.gs = GameState.Load("sampleGrid.txt");
+
             caterpillar = new CaterpillarSprite(this);
             Components.Add(caterpillar);
 

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Snake
 {
-    class Point
+    public class Point
     {
         public int x { get; private set; }
         public int y { get; private set; }

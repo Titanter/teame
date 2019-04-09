@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Snake
 {
-    class ScoreAndLives
+    public class ScoreAndLives
     {
         public event OutOfLives OutOfLives;
         public int Score { get; set; }
