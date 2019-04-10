@@ -90,7 +90,7 @@ namespace FrontEnd
             spriteBatch.Begin();
             foreach(Snake.Point p in this.caterpillar.points)
             {
-                spriteBatch.Draw(imageCaterpillar, new Vector2(p.x*32, this.caterpillar.grid.grid.GetLength(1) * 32 - p.y*32), Color.White);
+                spriteBatch.Draw(imageCaterpillar, new Vector2(p.x*Game1.gridLength, this.caterpillar.grid.grid.GetLength(1) * Game1.gridLength - p.y*32 + Game1.scoreHeight), Color.White);
 
             }
             spriteBatch.End();

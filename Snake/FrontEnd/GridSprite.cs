@@ -63,7 +63,7 @@ namespace FrontEnd
                     else if (this.grid.grid[i, j] is CaterpillarShrinker) t = imageShrinker;
                     else t = imageNone;
 
-                    spriteBatch.Draw(t, new Vector2(32 *i, grid.grid.GetLength(1) * 32 - 32 * j), Color.White);
+                    spriteBatch.Draw(t, new Vector2(Game1.gridLength * i, grid.grid.GetLength(1) * Game1.gridLength - Game1.gridLength * j + Game1.scoreHeight), Color.White);
                 }
             }
             

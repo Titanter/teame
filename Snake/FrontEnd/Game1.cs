@@ -20,7 +20,9 @@ namespace FrontEnd
 
         public GameState gs;
 
-        public const int updateSpeed = 20;
+        public const int gridLength = 32;
+        public const int scoreHeight = 50;
+        public const int updateSpeed = 15;
         public int updateCounter = 0;
 
         public Game1()
@@ -39,7 +41,7 @@ namespace FrontEnd
         {
             this.gs = GameState.Load("sampleGrid.txt");
             gs.Grid.addOneToken(); ;
-
+            //gs.Grid.insertTokenAtPoint(8,8,0);
             grid = new GridSprite(this);
             Components.Add(grid);
 
@@ -49,11 +51,18 @@ namespace FrontEnd
             scoreboard = new ScoreAndLivesSprite(this);
             Components.Add(scoreboard);
 
+            this.gs.ScoreAndLives.OutOfLives += this.gameOver;
+            this.gs.ScoreAndLives.OutOfLives += this.scoreboard.gameOver;
             //graphics.PreferredBackBufferHeight = 200;
             //graphics.PreferredBackBufferWidth = 200;
             //graphics.ApplyChanges();
 
             base.Initialize();
+        }
+
+        private void gameOver()
+        {
+            Components.Remove(caterpillar);
         }
 
         /// <summary>

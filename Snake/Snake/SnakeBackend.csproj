@@ -62,7 +62,9 @@
     <Compile Include="Caterpillar.cs" />
     <Compile Include="Direction.cs" />
     <Compile Include="GameState.cs" />
-    <Compile Include="Grid.cs" />
+    <Compile Include="Grid.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
     <Compile Include="ICollidable.cs" />
     <Compile Include="Point.cs" />
     <Compile Include="Program.cs" />
@@ -86,6 +88,11 @@
       <ProductName>.NET Framework 3.5 SP1</ProductName>
       <Install>false</Install>
     </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="sampleGrid.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

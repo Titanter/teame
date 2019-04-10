@@ -86,7 +86,6 @@ namespace Snake
 
             if (this.checkSelfCollision(newFront))
             {
-                Console.WriteLine("self "+newFront);
                 SelfCollision();
                 return;
             }
@@ -171,34 +170,31 @@ namespace Snake
                     if(this.Direction != Direction.LEFT && !(this.grid.grid[frontElement.x-1, frontElement.y] is Wall) && !this.Contains(new Point(frontElement.x-1, frontElement.y)))
                     {
                         newFront = new Point(frontElement.x - 1, frontElement.y);
-                        Console.WriteLine("changing to left");
                         this.Direction = Direction.LEFT;
-                        Console.WriteLine("test " + Direction);
                         this.UpdateDirection = true;
                     }
                     else if (this.Direction != Direction.RIGHT && !(this.grid.grid[frontElement.x+1, frontElement.y] is Wall) && !this.Contains(new Point(frontElement.x+1, frontElement.y)))
                     {
                         newFront = new Point(frontElement.x + 1, frontElement.y);
-                        Console.WriteLine("changing to right");
                         this.Direction = Direction.RIGHT;
-                        Console.WriteLine("test " + Direction);
                         this.UpdateDirection = true;
                     }
                     else if (this.Direction != Direction.DOWN && !(this.grid.grid[frontElement.x, frontElement.y-1] is Wall) && !this.Contains(new Point(frontElement.x, frontElement.y-1)))
                     {
                         newFront = new Point(frontElement.x, frontElement.y - 1);
-                        Console.WriteLine("changing to down");
                         this.Direction = Direction.DOWN;
-                        Console.WriteLine("test " + Direction);
                         this.UpdateDirection = true;
                     }
                     else if (this.Direction != Direction.UP && !(this.grid.grid[frontElement.x, frontElement.y+1] is Wall) && !this.Contains(new Point(frontElement.x, frontElement.y+1)))
                     {
                         newFront = new Point(frontElement.x, frontElement.y + 1);
-                        Console.WriteLine("changing to up");
                         this.Direction = Direction.UP;
-                        Console.WriteLine("test " + Direction);
                         this.UpdateDirection = true;
+                    }
+                    else
+                    {
+                        SelfCollision();
+                        return;
                     }
                 }
                 points.Enqueue(newFront);
