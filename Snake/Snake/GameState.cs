@@ -142,13 +142,13 @@ namespace Snake
                     }
                     //Console.WriteLine();
                 }
-                
-                
-                Grid g = new Grid(grid);
+
+
+                ScoreAndLives sl = new ScoreAndLives(5);
+                Grid g = new Grid(grid, sl);
                 Queue<Point> q = new Queue<Point>();
                 q.Enqueue(new Point(g.grid.GetLength(0)/2, g.grid.GetLength(1)/2));
                 Caterpillar c = new Caterpillar(q, g);
-                ScoreAndLives sl = new ScoreAndLives(5);
                 GameState gs = new GameState(g, c, sl);
 
                 g.AddEventListeners(sl);

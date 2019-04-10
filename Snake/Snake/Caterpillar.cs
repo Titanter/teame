@@ -13,8 +13,9 @@ namespace Snake
         public Grid grid;
         public IEnumerable<Point> Points;
         public event SelfCollision SelfCollision; 
-        public Point frontElement;
 
+        private Point frontElement;
+        public bool UpdateDirection = false;
         public Caterpillar(IEnumerable<Point> Points, Grid grid)
         {
             this.points = new Queue<Point>();
@@ -61,6 +62,7 @@ namespace Snake
 
         public void Update()
         {
+            this.UpdateDirection = false;
             Point newFront;
             Point front = points.Last();
 
@@ -82,46 +84,36 @@ namespace Snake
 
             
             points.Dequeue();
-            
-            if(this.checkSelfCollision(newFront)) return;
 
+            if (this.checkSelfCollision(newFront))
+            {
+                SelfCollision();
+                return;
+            }
             points.Enqueue(newFront);
             this.frontElement = newFront;
 
-            this.checkExtCollision();
+            if (this.checkExtCollision())
+            {
+                Console.WriteLine(Direction+"ext" + newFront);
+                grid.grid[this.frontElement.x, this.frontElement.y].Collide(this);
+            }
 
         }
 
         private bool checkExtCollision()
         {
-            if (grid.grid[this.frontElement.x, this.frontElement.y] is ICollidable)
-            {
-                grid.grid[this.frontElement.x, this.frontElement.y].Collide(this);
-                return true;
-            }
-            return false;
+            return grid.grid[this.frontElement.x, this.frontElement.y] is ICollidable;
         }
 
         private bool checkSelfCollision(Point newFront)
         {
-            if (this.Contains(newFront))
-            {
-                SelfCollision();
-                return true;
-            }
-            return false;
+            return this.Contains(newFront);
         }
 
         public bool Contains(Point p)
         {
-            if (points.Contains(p))
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+            return points.Contains(p);
         }
 
         public void Die()
@@ -142,6 +134,7 @@ namespace Snake
         }
         public void Shrink(int change)
         {
+            if (this.points.Count() == 1) return;
             int count = 0;
             while (count < change)
             {
@@ -174,6 +167,38 @@ namespace Snake
                     newFront = new Point(frontElement.x + 1, frontElement.y);
                 }
 
+                if (this.grid.grid[newFront.x, newFront.y] is Wall)
+                {
+                    if(this.Direction != Direction.LEFT && !(this.grid.grid[frontElement.x-1, frontElement.y] is Wall) && !this.Contains(new Point(frontElement.x-1, frontElement.y)))
+                    {
+                        newFront = new Point(frontElement.x - 1, frontElement.y);
+                        this.Direction = Direction.LEFT;
+                        this.UpdateDirection = true;
+                    }
+                    else if (this.Direction != Direction.RIGHT && !(this.grid.grid[frontElement.x+1, frontElement.y] is Wall) && !this.Contains(new Point(frontElement.x+1, frontElement.y)))
+                    {
+                        newFront = new Point(frontElement.x + 1, frontElement.y);
+                        this.Direction = Direction.RIGHT;
+                        this.UpdateDirection = true;
+                    }
+                    else if (this.Direction != Direction.DOWN && !(this.grid.grid[frontElement.x, frontElement.y-1] is Wall) && !this.Contains(new Point(frontElement.x, frontElement.y-1)))
+                    {
+                        newFront = new Point(frontElement.x, frontElement.y - 1);
+                        this.Direction = Direction.DOWN;
+                        this.UpdateDirection = true;
+                    }
+                    else if (this.Direction != Direction.UP && !(this.grid.grid[frontElement.x, frontElement.y+1] is Wall) && !this.Contains(new Point(frontElement.x, frontElement.y+1)))
+                    {
+                        newFront = new Point(frontElement.x, frontElement.y + 1);
+                        this.Direction = Direction.UP;
+                        this.UpdateDirection = true;
+                    }
+                    else
+                    {
+                        SelfCollision();
+                        return;
+                    }
+                }
                 points.Enqueue(newFront);
                 this.frontElement = newFront;
                 count++;

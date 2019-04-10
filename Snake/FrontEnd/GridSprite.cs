@@ -23,10 +23,6 @@ namespace FrontEnd
         private Texture2D imageGrower;
         private Texture2D imageShrinker;
 
-        private KeyboardState oldState;
-        private int counter;
-        private int threshold;
-
         public GridSprite(Game1 game) : base(game)
         {
             this.game = game;
@@ -35,8 +31,6 @@ namespace FrontEnd
 
         public override void Initialize()
         {
-            oldState = Keyboard.GetState();
-            threshold = 6;
             base.Initialize();
         }
 
@@ -69,7 +63,7 @@ namespace FrontEnd
                     else if (this.grid.grid[i, j] is CaterpillarShrinker) t = imageShrinker;
                     else t = imageNone;
 
-                    spriteBatch.Draw(t, new Vector2(32*i, 32*j), Color.White);
+                    spriteBatch.Draw(t, new Vector2(Game1.gridLength * i, grid.grid.GetLength(1) * Game1.gridLength - Game1.gridLength * j + Game1.scoreHeight), Color.White);
                 }
             }
             

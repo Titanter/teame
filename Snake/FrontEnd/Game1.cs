@@ -2,6 +2,8 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Snake;
+using System;
+
 namespace FrontEnd
 {
     /// <summary>
@@ -18,6 +20,11 @@ namespace FrontEnd
 
         public GameState gs;
 
+        public const int gridLength = 32;
+        public const int scoreHeight = 50;
+        public const int updateSpeed = 15;
+        public int updateCounter = 0;
+
         public Game1()
         {
             graphics = new GraphicsDeviceManager(this);
@@ -33,21 +40,29 @@ namespace FrontEnd
         protected override void Initialize()
         {
             this.gs = GameState.Load("sampleGrid.txt");
+            gs.Grid.addOneToken(); ;
+            //gs.Grid.insertTokenAtPoint(8,8,0);
+            grid = new GridSprite(this);
+            Components.Add(grid);
 
             caterpillar = new CaterpillarSprite(this);
             Components.Add(caterpillar);
 
-            grid = new GridSprite(this);
-            Components.Add(grid);
-
             scoreboard = new ScoreAndLivesSprite(this);
             Components.Add(scoreboard);
 
+            this.gs.ScoreAndLives.OutOfLives += this.gameOver;
+            this.gs.ScoreAndLives.OutOfLives += this.scoreboard.gameOver;
             //graphics.PreferredBackBufferHeight = 200;
             //graphics.PreferredBackBufferWidth = 200;
             //graphics.ApplyChanges();
 
             base.Initialize();
+        }
+
+        private void gameOver()
+        {
+            Components.Remove(caterpillar);
         }
 
         /// <summary>
@@ -82,7 +97,12 @@ namespace FrontEnd
                 Exit();
 
             // TODO: Add your update logic here
-
+            if(updateCounter % updateSpeed == 0)
+            {
+                gs.Update();
+                updateCounter = 0;
+            }
+            updateCounter++;
             base.Update(gameTime);
         }
 
