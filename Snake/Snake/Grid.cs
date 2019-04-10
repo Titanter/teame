@@ -62,7 +62,7 @@ namespace Snake
         public void insertTokenAtPoint(int x, int y, int type)
         {
             ICollidable newC;
-            if (type <=1)
+            if (type <= 1)
             {
                 newC = new CaterpillarGrower();
             }

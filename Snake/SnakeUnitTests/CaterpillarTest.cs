@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Snake;
 
@@ -27,7 +28,7 @@ namespace SnakeUnitTests
 
             GameState gs = GameState.Load("sampleGrid.txt");
             Caterpillar c = gs.Caterpillar;
-            Point p = new Point(c.frontElement.x, c.frontElement.y + 3);
+            Point p = new Point(c.points.Last().x, c.points.Last().y + 3);
 
             //Act
 
@@ -37,7 +38,7 @@ namespace SnakeUnitTests
 
             //Assert
 
-            Assert.AreEqual(p, c.frontElement, "Position of caterpillar is as expected");
+            Assert.AreEqual(p, c.points.Last(), "Position of caterpillar is as expected");
         }
 
         [TestMethod]
@@ -47,7 +48,7 @@ namespace SnakeUnitTests
 
             GameState gs = GameState.Load("sampleGrid.txt");
             Caterpillar c = gs.Caterpillar;
-            Point p = new Point(c.frontElement.x, c.frontElement.y + 2);
+            Point p = new Point(c.points.Last().x, c.points.Last().y + 2);
 
             //Act
 
@@ -67,7 +68,7 @@ namespace SnakeUnitTests
 
             //Assert
 
-            Assert.AreEqual(p, c.frontElement, "Position of caterpillar is as expected");
+            Assert.AreEqual(p, c.points.Last(), "Position of caterpillar is as expected");
         }
 
         [TestMethod]
@@ -103,12 +104,14 @@ namespace SnakeUnitTests
 
             //Act
 
-            c.Update();
+            c.Grow(2);
             c.ChangeDirection(Direction.LEFT);
-            c.Update();
+            c.Grow(2);
             c.ChangeDirection(Direction.DOWN);
             c.Update();
             c.ChangeDirection(Direction.RIGHT);
+            c.Update();
+            c.ChangeDirection(Direction.UP);
             c.Update();
 
             //Assert
@@ -124,19 +127,23 @@ namespace SnakeUnitTests
 
             GameState gs = GameState.Load("sampleGrid.txt");
             Caterpillar c = gs.Caterpillar;
+            Point respawn = new Point(5, 5);
 
             //Act
 
-            c.Update();
+            c.Grow(2);
             c.ChangeDirection(Direction.LEFT);
-            c.Update();
+            c.Grow(2);
             c.ChangeDirection(Direction.DOWN);
             c.Update();
             c.ChangeDirection(Direction.RIGHT);
             c.Update();
+            c.ChangeDirection(Direction.UP);
+            c.Update();
 
             //Assert
 
+            Assert.AreEqual(respawn, c.points.Last(), "Game is reset");
             Assert.AreEqual(Direction.UP, c.Direction, "Game is reset");
 
         }
