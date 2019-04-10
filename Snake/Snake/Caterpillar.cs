@@ -13,6 +13,7 @@ namespace Snake
         public Grid grid;
         public IEnumerable<Point> Points;
         public event SelfCollision SelfCollision; 
+
         private Point frontElement;
         public bool UpdateDirection = false;
         public Caterpillar(IEnumerable<Point> Points, Grid grid)
@@ -109,6 +110,7 @@ namespace Snake
         {
             return this.Contains(newFront);
         }
+
         public bool Contains(Point p)
         {
             return points.Contains(p);
