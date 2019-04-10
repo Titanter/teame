@@ -8,8 +8,9 @@ namespace SnakeUnitTests
     public class GridTest
     {
         [TestMethod]
-        public void TestMethod1()
+        public void testAddTokens()
         {
+
         }
     }
 }
